@@ -1,0 +1,468 @@
+/* ── CSS 변수 (테마 & 색상) ────────────────────────────── */
+:root {
+  --bg-0: #05070b;   /* 기본 배경 색 */
+  --bg-1: #0b111c;   /* 헤더/탭바 배경 */
+  --bg-2: #131d2c;   /* 카드 븴더 색 */
+  --text-0: #e6edf8; /* 주요 텍스트 */
+  --text-1: #9badc8; /* 부참 텍스트 (서브레이블 등) */
+  --up: #ef4444;     /* 실적 상승 색 (한국 투자 영 / 빨강) */
+  --down: #3b82f6;   /* 실적 하락 색 (파랑) */
+  --accent: #f59e0b; /* 강조 색 (보통 탭, 액센트 당 정) */
+  --ok: #34d399;     /* 성공/완료 색 */
+  --card-border: rgba(255, 255, 255, 0.08);
+  --safe-area-top: env(safe-area-inset-top, 0px);
+  --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* ── 전역 초기화 ────────────────────────────────── */
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* html/body: 전체 화면 가득 낙차, 스크롤 차단, 햸트 기본화 */
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  user-select: none;
+  font-family: "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+  background:
+    radial-gradient(110% 65% at 0% 0%, #13213b 0%, transparent 55%),
+    radial-gradient(120% 85% at 95% 5%, #3a1d07 0%, transparent 45%),
+    linear-gradient(155deg, var(--bg-0) 0%, var(--bg-1) 50%, #0c1625 100%);
+  color: var(--text-0);
+  touch-action: manipulation;
+}
+
+/* ── 앱 레이아웃 (엱격자: 헤더 / 메인 / 탭바) ──────────── */
+/* 최대 너비 520px으로 중앙 정렬해 모바일 마다켜에 최적화 */
+.app {
+  height: 100dvh;
+  max-width: 520px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding-top: var(--safe-area-top);
+  padding-bottom: var(--safe-area-bottom);
+}
+
+/* ── 헤더 ───────────────────────────────────────────── */
+.header {
+  padding: 14px 14px 10px;
+  border-bottom: 1px solid var(--card-border);
+  backdrop-filter: blur(6px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 18px;
+  letter-spacing: 0.2px;
+}
+
+.brand .pill {
+  border: 1px solid rgba(245, 158, 11, 0.5);
+  color: #fdd790;
+  background: rgba(245, 158, 11, 0.14);
+  border-radius: 999px;
+  font-size: 11px;
+  padding: 4px 8px;
+}
+
+.asset-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.metric {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  padding: 10px;
+  min-height: 66px;
+}
+
+.metric dt {
+  margin: 0;
+  font-size: 11px;
+  color: var(--text-1);
+}
+
+.metric dd {
+  margin: 6px 0 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* ── 메인 콘텐츠 & 패널 애니메이션 ──────────────────── */
+/* 패널은 position:absolute로 검첼 로이도뜘다. active 클래스 사용 시 피업 */
+.main {
+  overflow: hidden;
+  position: relative;
+}
+
+.panel {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity 180ms ease, transform 220ms ease;
+  padding: 12px;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 10px;
+}
+
+.panel.active {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* ── 카드 레이아웃 ──────────────────────────────────────── */
+.card {
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+  padding: 12px;
+}
+
+.card-title {
+  margin: 0 0 10px;
+  font-size: 13px;
+  color: var(--text-1);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* ── 실시간 뉴스 티커 (marquee 효과) ─────────────────── */
+.ticker {
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--card-border);
+  background: rgba(10, 17, 29, 0.55);
+  position: relative;
+  min-height: 42px;
+}
+
+.ticker-track {
+  display: inline-flex;
+  gap: 26px;
+  padding: 11px 16px;
+  white-space: nowrap;
+  animation: slideNews 22s linear infinite;
+  will-change: transform;
+}
+
+@keyframes slideNews {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* ── 시장 / 포트폴리오 / 뉴스 목록 스크롤 영역 ─────────── */
+.market-list,
+.news-list,
+.portfolio-list {
+  overflow: auto;
+  min-height: 0;
+  display: grid;
+  gap: 8px;
+  padding-right: 2px;
+}
+
+.market-item,
+.portfolio-item,
+.news-item {
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  padding: 10px;
+  background: rgba(8, 14, 24, 0.58);
+}
+
+.market-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.market-item > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+}
+
+.market-item .sub {
+  margin-top: 2px;
+  line-height: 1.25;
+}
+
+.market-item .price {
+  justify-self: end;
+}
+
+/* ── 포트폴리오 클릭 인터랙션 ─────────────────────────── */
+.portfolio-clickable {
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.pf-pnl {
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.3px;
+  flex-shrink: 0;
+}
+
+.pf-amount {
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--text-0);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.portfolio-clickable:hover,
+.portfolio-clickable:focus-visible {
+  border-color: rgba(245, 158, 11, 0.65);
+  background: rgba(12, 22, 36, 0.72);
+  outline: none;
+}
+
+.market-item strong,
+.portfolio-item strong {
+  font-size: 14px;
+}
+
+.sub {
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--text-1);
+}
+
+.price {
+  text-align: right;
+}
+
+.up {
+  color: var(--up);
+}
+
+.down {
+  color: var(--down);
+}
+
+.flat {
+  color: var(--text-1);
+}
+
+/* ── 차트 컨테이너 ─────────────────────────────────────── */
+/* clamp()로 화면 높이에 따라 유동적으로 높이 조정 */
+.chart-wrap {
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  overflow: hidden;
+  background: rgba(7, 13, 21, 0.75);
+}
+
+#chartContainer {
+  width: 100%;
+  height: clamp(150px, 30dvh, 230px);
+}
+
+#panel-chart {
+  grid-template-rows: auto auto;
+  align-content: start;
+  overflow-y: auto;
+  padding-bottom: 14px;
+}
+
+#panel-chart .card {
+  min-height: 0;
+}
+
+.type-switch,
+.quick-group,
+.trade-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.quick-group {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.quick-group.split {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+/* ── 거래 버튼 & 입력 ───────────────────────────────────── */
+button,
+input {
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  background: rgba(14, 22, 35, 0.88);
+  color: var(--text-0);
+  font-family: inherit;
+  min-height: 44px;
+  padding: 0 10px;
+  font-size: 14px;
+  line-height: 1.25;
+}
+
+button {
+  cursor: pointer;
+}
+
+button.active {
+  border-color: rgba(245, 158, 11, 0.7);
+  box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.4) inset;
+}
+
+button.buy {
+  background: rgba(239, 68, 68, 0.2);
+  border-color: rgba(239, 68, 68, 0.5);
+}
+
+button.sell {
+  background: rgba(59, 130, 246, 0.2);
+  border-color: rgba(59, 130, 246, 0.5);
+}
+
+.trade-box {
+  display: grid;
+  gap: 8px;
+}
+
+.trade-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.stat-chip {
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  background: rgba(12, 20, 33, 0.72);
+  padding: 8px;
+}
+
+.stat-chip span {
+  display: block;
+  font-size: 10px;
+  color: var(--text-1);
+}
+
+.stat-chip strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+}
+
+/* ── 탭바 ───────────────────────────────────────────────── */
+.tabbar {
+  border-top: 1px solid var(--card-border);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  padding: 8px 10px 10px;
+  background: rgba(5, 10, 18, 0.86);
+  backdrop-filter: blur(8px);
+}
+
+.tabbar button {
+  min-height: 48px;
+  font-size: 12px;
+}
+
+/* ── KOSPI 등 지수 박스 ────────────────────────────────── */
+.mini-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.index-box {
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  background: rgba(7, 13, 21, 0.6);
+  padding: 10px;
+}
+
+.index-name {
+  font-size: 11px;
+  color: var(--text-1);
+}
+
+.index-value {
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.install {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #9fd7ff;
+}
+
+/* ── 미디어 쿼리 (반응형 레이아웃) ──────────────────────── */
+/* 매우 좌은 화면 (360px 이하) */
+@media (max-width: 360px) {
+  .asset-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .trade-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .quick-group.split {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  #chartContainer {
+    height: 198px;
+  }
+}
+
+@media (max-height: 820px) {
+  #panel-chart {
+    gap: 8px;
+  }
+
+  #chartContainer {
+    height: clamp(132px, 24dvh, 190px);
+  }
+
+  .trade-box {
+    gap: 6px;
+  }
+
+  .card-title {
+    margin-bottom: 8px;
+  }
+}

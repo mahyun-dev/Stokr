@@ -1,0 +1,146 @@
+{
+  "app": {
+    "name": "LStock",
+    "version": "1.0.0",
+    "storageKey": "lumiverse_user_v1",
+    "securitySalt": "luminoa-kr-2026"
+  },
+  "theme": {
+    "up": "#EF4444",
+    "down": "#3B82F6",
+    "accent": "#F59E0B"
+  },
+  "simulation": {
+    "tickMs": 2200,
+    "newsMinMs": 15000,
+    "newsMaxMs": 30000,
+    "maxNews": 24,
+    "historySize": 180
+  },
+  "user": {
+    "initialCash": 10000000
+  },
+  "indices": [
+    { "name": "KOSPI", "value": 2748.11 },
+    { "name": "KOSDAQ", "value": 912.75 },
+    { "name": "KRX100", "value": 6732.3 }
+  ],
+  "stocks": [
+    { "symbol": "LUM", "name": "루미노아", "sector": "복합기업지주", "price": 91800, "volatility": 3.1 },
+    { "symbol": "LDEV", "name": "루미노아 개발사 (Luminoa Dev)", "sector": "소프트웨어", "price": 67400, "volatility": 3.4 },
+    { "symbol": "LMALL", "name": "루미노아 쇼핑", "sector": "커머스", "price": 48800, "volatility": 2.8 },
+    { "symbol": "LPAY", "name": "루미노아 페이", "sector": "핀테크", "price": 42750, "volatility": 2.7 },
+    { "symbol": "LLOG", "name": "루미노아 로지스틱스", "sector": "물류", "price": 35600, "volatility": 2.4 },
+    { "symbol": "LCLD", "name": "루미노아 클라우드", "sector": "클라우드", "price": 74200, "volatility": 3.0 },
+    { "symbol": "LBIO", "name": "루미노아 바이오랩", "sector": "바이오", "price": 29400, "volatility": 4.0 },
+    { "symbol": "LENT", "name": "루미노아 엔터테인먼트", "sector": "콘텐츠", "price": 26150, "volatility": 3.6 },
+
+    { "symbol": "SKYS", "name": "스카이세미", "sector": "반도체", "price": 94500, "volatility": 3.6 },
+    { "symbol": "NVGM", "name": "노바게임", "sector": "게임", "price": 36800, "volatility": 4.3 },
+    { "symbol": "HLXM", "name": "헬릭스메드", "sector": "헬스케어", "price": 55400, "volatility": 3.9 },
+    { "symbol": "ZINS", "name": "제로인슈", "sector": "보험테크", "price": 24600, "volatility": 2.6 },
+    { "symbol": "PFARM", "name": "플레이팜", "sector": "푸드테크", "price": 21800, "volatility": 3.2 },
+    { "symbol": "WTRV", "name": "윙스트래블", "sector": "여행", "price": 19700, "volatility": 4.0 },
+    { "symbol": "JBOT", "name": "지봇", "sector": "로보틱스", "price": 48500, "volatility": 4.1 },
+    { "symbol": "NXR", "name": "넥스트론", "sector": "소프트웨어", "price": 58200, "volatility": 3.3 },
+    { "symbol": "GRNE", "name": "그리넷에너지", "sector": "신재생에너지", "price": 32600, "volatility": 3.0 },
+    { "symbol": "AEDU", "name": "에이블에듀", "sector": "에듀테크", "price": 18900, "volatility": 3.1 },
+    { "symbol": "ADNX", "name": "애드넥스", "sector": "광고기술", "price": 27300, "volatility": 3.7 },
+    { "symbol": "VLTM", "name": "볼타모빌", "sector": "모빌리티", "price": 41200, "volatility": 3.4 }
+  ],
+  "newsTemplates": [
+    { "text": "그룹 | 루미노아, 계열사 통합 멤버십 개편안 공개", "impact": 4, "bias": "positive" },
+    { "text": "그룹 | 루미노아, 쇼핑·페이·콘텐츠 교차 프로모션 확대", "impact": 3, "bias": "positive" },
+    { "text": "그룹 | 루미노아, 개발·커머스·엔터 부문 시너지 전략 발표", "impact": 4, "bias": "positive" },
+    { "text": "그룹 | 루미노아, 핵심 계열사 구조조정 검토 보도", "impact": -4, "bias": "negative" },
+    { "text": "그룹 | 루미노아 계열사 간 정산 이슈 부각", "impact": -3, "bias": "negative" },
+
+    { "text": "속보 | {name}, 2분기 잠정 영업이익 시장 예상치 상회", "impact": 5, "bias": "positive" },
+    { "text": "공시 | {name}, 800억 규모 자사주 취득 결정", "impact": 6, "bias": "positive" },
+    { "text": "리포트 | 국내 증권사, {name} 목표주가 상향 조정", "impact": 4, "bias": "positive" },
+    { "text": "수급 | 외국인, {name} 5거래일 연속 순매수", "impact": 3, "bias": "positive" },
+    { "text": "IR | {name}, 핵심 사업부 연간 매출 가이던스 상향", "impact": 5, "bias": "positive" },
+    { "text": "MOU | {name}, 글로벌 파트너와 공급 계약 체결", "impact": 4, "bias": "positive" },
+    { "text": "업황 | {sector} 업종 선행지표 개선세 확인", "impact": 3, "bias": "positive" },
+    { "text": "정책 | {sector} 산업 세액공제 확대안 통과", "impact": 4, "bias": "positive" },
+    { "text": "실적 | {name}, EBITDA 마진 개선 폭 확대", "impact": 4, "bias": "positive" },
+    { "text": "공급망 | {name}, 핵심 원재료 장기계약 체결", "impact": 3, "bias": "positive" },
+    { "text": "신사업 | {name}, 신규 B2B 서비스 상용화 개시", "impact": 4, "bias": "positive" },
+    { "text": "자본정책 | {name}, 배당 성향 상향 방침 발표", "impact": 4, "bias": "positive" },
+
+    { "text": "속보 | {name}, 분기 실적 가이던스 하향 공시", "impact": -5, "bias": "negative" },
+    { "text": "장중 | {name}, 핵심 서비스 장애 발생으로 고객 불편", "impact": -4, "bias": "negative" },
+    { "text": "리포트 | 증권가, {name} 실적 추정치 하향 조정", "impact": -4, "bias": "negative" },
+    { "text": "수급 | 기관 차익실현 매물 출회, {name} 변동성 확대", "impact": -3, "bias": "negative" },
+    { "text": "이슈 | {name}, 신규 설비 투자 일정 지연 가능성", "impact": -4, "bias": "negative" },
+    { "text": "원가 | {name}, 물류비 상승 부담 확대 전망", "impact": -3, "bias": "negative" },
+    { "text": "규제 | {sector} 업종 감독 강화안 예고", "impact": -4, "bias": "negative" },
+    { "text": "환율 | 원/달러 변동성 확대, {name} 수익성 우려", "impact": -3, "bias": "negative" },
+    { "text": "경쟁 | {name}, 경쟁사 공격적 판촉에 점유율 부담", "impact": -3, "bias": "negative" },
+    { "text": "감사 | {name}, 내부통제 개선 권고 공시", "impact": -2, "bias": "negative" },
+    { "text": "인사 | {name}, 핵심 임원 교체 이슈 부각", "impact": -3, "bias": "negative" },
+    { "text": "차입 | {name}, 단기 조달금리 상승 부담 확대", "impact": -3, "bias": "negative" },
+
+    { "text": "거시 | 금리 인하 기대 확대, 성장주 투자심리 개선", "impact": 2, "bias": "positive" },
+    { "text": "거시 | 미국 CPI 둔화, 위험자산 선호 회복", "impact": 2, "bias": "positive" },
+    { "text": "거시 | 장중 국채금리 급등, 성장주 밸류에이션 부담", "impact": -2, "bias": "negative" },
+    { "text": "거시 | 유가 반등세 지속, 인플레이션 우려 재부각", "impact": -2, "bias": "negative" },
+    { "text": "테마 | AI 인프라 투자 모멘텀 재점화", "impact": 3, "bias": "positive" },
+    { "text": "테마 | 전자상거래 경쟁 심화, 수익성 우려 확대", "impact": -2, "bias": "negative" },
+
+    { "text": "속보 | 스카이세미, 차세대 AI 가속칩 양산 공정 진입 선언", "impact": 6, "bias": "positive" },
+    { "text": "수주 | 스카이세미, 글로벌 빅테크 향 맞춤형 SoC 공급 계약", "impact": 5, "bias": "positive" },
+    { "text": "이슈 | 스카이세미, 해외 파운드리 협상 결렬·납기 리스크 부각", "impact": -5, "bias": "negative" },
+    { "text": "테마 | 반도체 업종, HBM 수요 급증으로 빅사이클 전망 강화", "impact": 4, "bias": "positive" },
+    { "text": "거시 | 메모리 반도체 현물가 하락세, 업황 둔화 우려 재부각", "impact": -3, "bias": "negative" },
+
+    { "text": "속보 | 노바게임, 신규 IP 글로벌 출시 앱스토어 1위 달성", "impact": 6, "bias": "positive" },
+    { "text": "계약 | 노바게임, 북미 퍼블리셔와 IP 라이선스 계약 체결", "impact": 4, "bias": "positive" },
+    { "text": "수급 | 노바게임, 인기 타이틀 유저 이탈률 증가 우려 보도", "impact": -4, "bias": "negative" },
+    { "text": "테마 | 게임 업종, 글로벌 모바일 ARPU 반등 신호 포착", "impact": 3, "bias": "positive" },
+
+    { "text": "임상 | 헬릭스메드, 신약 임상 2상 중간결과 기대치 상회", "impact": 6, "bias": "positive" },
+    { "text": "계약 | 헬릭스메드, 유럽 의료기기 유통사 독점 공급 MOU", "impact": 4, "bias": "positive" },
+    { "text": "규제 | 헬릭스메드, 신약 허가 심사 기간 연장 통보 수령", "impact": -5, "bias": "negative" },
+    { "text": "거시 | 금리 인상 우려, 헬스케어·바이오 성장주 밸류 부담 확대", "impact": -3, "bias": "negative" },
+
+    { "text": "수주 | 지봇, 대형 완성차 공장 협동로봇 1,000대 공급 계약", "impact": 6, "bias": "positive" },
+    { "text": "제품 | 지봇, 차세대 6축 로봇암 상용화 발표", "impact": 4, "bias": "positive" },
+    { "text": "이슈 | 지봇, 핵심 감속기 부품 수입 차질로 납기 지연", "impact": -5, "bias": "negative" },
+    { "text": "테마 | 로보틱스 섹터, 스마트팩토리 예산 확대에 수혜 전망", "impact": 4, "bias": "positive" },
+
+    { "text": "계약 | 그리넷에너지, 해상풍력 단지 EPC 2,400억 수주", "impact": 6, "bias": "positive" },
+    { "text": "정책 | 그리넷에너지, RE100 수요 급증으로 장기 PPA 계약 확대", "impact": 4, "bias": "positive" },
+    { "text": "원가 | 그리넷에너지, 솔라 패널 원자재 가격 급등 마진 압박", "impact": -4, "bias": "negative" },
+    { "text": "정책 | 재생에너지 의무 비율 확대안 국회 통과, 업종 수혜", "impact": 4, "bias": "positive" },
+
+    { "text": "계약 | 넥스트론, 공공기관 차세대 ERP 570억 규모 수주", "impact": 5, "bias": "positive" },
+    { "text": "제품 | 넥스트론, 자체 개발 AI 코드 어시스턴트 기업용 출시", "impact": 4, "bias": "positive" },
+    { "text": "인사 | 넥스트론, 핵심 개발 인력 경쟁사 이직 이슈 부각", "impact": -4, "bias": "negative" },
+
+    { "text": "속보 | 에이블에듀, AI 튜터 서비스 MAU 100만 돌파", "impact": 5, "bias": "positive" },
+    { "text": "계약 | 에이블에듀, 교육부 방과후 플랫폼 공식 파트너 선정", "impact": 5, "bias": "positive" },
+    { "text": "경쟁 | 에이블에듀, 대형 포털 교육 시장 직접 진출로 경쟁 심화", "impact": -4, "bias": "negative" },
+
+    { "text": "계약 | 애드넥스, 글로벌 패션 브랜드 디지털 광고 독점 대행 체결", "impact": 5, "bias": "positive" },
+    { "text": "테마 | 애드넥스, 리테일미디어 광고 시장 급성장 수혜주 부각", "impact": 4, "bias": "positive" },
+    { "text": "규제 | 애드넥스, 개인정보 기반 타겟광고 제한 규제 영향권", "impact": -4, "bias": "negative" },
+
+    { "text": "속보 | 플레이팜, 배양육 신제품 식약처 허가 취득 쾌거", "impact": 6, "bias": "positive" },
+    { "text": "공시 | 플레이팜, 편의점 체인 3사 납품 계약 동시 체결", "impact": 4, "bias": "positive" },
+    { "text": "원가 | 플레이팜, 원자재 가격 급등으로 분기 마진 압박 확대", "impact": -4, "bias": "negative" },
+
+    { "text": "업황 | 윙스트래블, 하계 해외여행 예약 전년比 68% 급증", "impact": 5, "bias": "positive" },
+    { "text": "제품 | 윙스트래블, AI 여행 큐레이션 서비스 정식 출시", "impact": 4, "bias": "positive" },
+    { "text": "거시 | 강달러 지속, 윙스트래블 환율 비용 부담 우려 확대", "impact": -4, "bias": "negative" },
+
+    { "text": "특허 | 제로인슈, AI 언더라이팅 핵심 기술 국내외 특허 등록", "impact": 5, "bias": "positive" },
+    { "text": "계약 | 제로인슈, 대형 손보사 백엔드 시스템 전환 파트너 선정", "impact": 4, "bias": "positive" },
+    { "text": "규제 | 제로인슈, 금융당국 인슈어테크 가이드라인 강화에 불확실성", "impact": -4, "bias": "negative" },
+
+    { "text": "속보 | 볼타모빌, 광역버스 전기차 전환 충전 인프라 대규모 수주", "impact": 6, "bias": "positive" },
+    { "text": "제품 | 볼타모빌, V2G 양방향 충전 솔루션 상용화 발표", "impact": 4, "bias": "positive" },
+    { "text": "경쟁 | 볼타모빌, 글로벌 완성차 자체 충전 플랫폼 진출로 시장 위협", "impact": -4, "bias": "negative" },
+    { "text": "테마 | 전기차 보급 가속화, 모빌리티·충전 인프라 업종 동반 강세", "impact": 4, "bias": "positive" }
+  ]
+}

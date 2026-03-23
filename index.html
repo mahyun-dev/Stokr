@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ko">
+	<head>
+		<!-- ── 문서 메타 & 리소스 로드 ── -->
+		<meta charset="UTF-8" />
+		<!-- 모바일 화면 스케일링 고정, 스크롤 핀치 방지 -->
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+		<!-- 브라우저/OS 테마 색 -->
+		<meta name="theme-color" content="#0b111c" />
+		<meta name="description" content="설치 없이 즐기는 모바일 주식 시뮬레이션 게임" />
+		<link rel="icon" href="./icon.svg" type="image/svg+xml" />
+		<!-- Google Fonts: Noto Sans KR (한국어 웹폰트) -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+		<link rel="stylesheet" href="./styles.css" />
+		<title>LStock</title>
+	</head>
+	<body>
+		<!-- ── 앱 실행 영역 ── -->
+		<div class="app" id="appRoot">
+
+			<!-- ── 헤더: 앱 이름 + 총자산 요약 ── -->
+			<header class="header">
+				<div class="brand">
+					<h1 id="appName">LStock</h1>
+					<span class="pill">모바일 전용</span>
+				</div>
+
+				<dl class="asset-summary">
+					<div class="metric">
+						<dt>총 자산</dt>
+						<dd id="totalAsset">-</dd>
+					</div>
+					<div class="metric">
+						<dt>총 수익률</dt>
+						<dd id="totalYield">-</dd>
+					</div>
+					<div class="metric">
+						<dt>보유 현금</dt>
+						<dd id="totalCash">-</dd>
+					</div>
+				</dl>
+			</header>
+
+			<!-- ── 메인: 탭 패널 컨테이너 ── -->
+			<main class="main">
+
+				<!-- ── [1] 시장 탭: 지수 + 뉴스 티커 + 종목 목록 ── -->
+				<section class="panel active" id="panel-market">
+					<div class="card">
+						<p class="card-title">지수 요약</p>
+						<div id="indices" class="mini-grid"></div>
+					</div>
+					<div class="card" style="display: grid; grid-template-rows: auto auto 1fr; gap: 8px; min-height: 0;">
+						<p class="card-title">실시간 뉴스 티커</p>
+						<div class="ticker"><div class="ticker-track" id="tickerTrack"></div></div>
+						<div id="marketList" class="market-list" aria-live="polite"></div>
+					</div>
+				</section>
+
+				<!-- ── [2] 차트 탭: 선택된 종목 차트 + 원탭 거래 ── -->
+				<section class="panel" id="panel-chart">
+					<div class="card" style="display: grid; gap: 8px;">
+						<div class="row">
+							<strong id="symbolName">-</strong>
+							<strong id="symbolPrice">-</strong>
+						</div>
+						<div class="type-switch">
+							<button data-chart="candlestick" type="button">캔들</button>
+							<button data-chart="line" type="button">라인</button>
+							<button data-chart="area" type="button">영역</button>
+						</div>
+						<div class="chart-wrap"><div id="chartContainer"></div></div>
+					</div>
+
+					<div class="card trade-box">
+						<p class="card-title">원탭 거래</p>
+						<div class="trade-stats">
+							<div class="stat-chip">
+								<span>주문 가능 현금</span>
+								<strong id="orderCash">-</strong>
+							</div>
+							<div class="stat-chip">
+								<span>보유 수량</span>
+								<strong id="orderHolding">-</strong>
+							</div>
+							<div class="stat-chip">
+								<span>최대 매수</span>
+								<strong id="orderMaxBuy">-</strong>
+							</div>
+						</div>
+						<input id="qtyInput" type="number" inputmode="numeric" min="1" step="1" placeholder="수량 입력" />
+						<div class="quick-group">
+							<button class="buy" data-quick="full-buy" type="button">풀매수</button>
+							<button class="sell" data-quick="full-sell" type="button">풀매도</button>
+						</div>
+						<div class="quick-group split">
+							<button data-quick="buy" data-percent="25" type="button">매수 25%</button>
+							<button data-quick="buy" data-percent="50" type="button">매수 50%</button>
+							<button data-quick="sell" data-percent="25" type="button">매도 25%</button>
+							<button data-quick="sell" data-percent="50" type="button">매도 50%</button>
+						</div>
+						<div class="trade-actions">
+							<button class="buy" id="buyButton" type="button">매수</button>
+							<button class="sell" id="sellButton" type="button">매도</button>
+							<button type="button" onclick="location.reload();">새로고침</button>
+						</div>
+						<div id="installHint" class="install"></div>
+					</div>
+				</section>
+
+				<!-- ── [3] 뉴스 탭: 자동 생성 경제 뉴스 피드 ── -->
+				<section class="panel" id="panel-news">
+					<div class="card" style="display: grid; grid-template-rows: auto 1fr; min-height: 0;">
+						<p class="card-title">자동 생성 뉴스</p>
+						<div id="newsList" class="news-list" aria-live="polite"></div>
+					</div>
+				</section>
+
+				<!-- ── [4] 내 정보 탭: 보유 종목 포트폴리오 ── -->
+				<section class="panel" id="panel-profile">
+					<div class="card" style="display: grid; grid-template-rows: auto 1fr; min-height: 0;">
+						<p class="card-title">내 포트폴리오</p>
+						<div id="portfolioList" class="portfolio-list" aria-live="polite"></div>
+					</div>
+				</section>
+			</main>
+
+			<!-- ── 하단 탭바 네비게이션 ── -->
+			<nav class="tabbar" aria-label="하단 네비게이션">
+				<button data-tab="market" class="active" type="button">시장</button>
+				<button data-tab="chart" type="button">차트</button>
+				<button data-tab="news" type="button">뉴스</button>
+				<button data-tab="profile" type="button">내 정보</button>
+			</nav>
+		</div>
+
+		<!-- ── 스크립트: TradingView 차트 라이브러리 (CDN) ── -->
+		<script src="https://unpkg.com/lightweight-charts/dist/lightweight-charts.standalone.production.js" defer></script>
+		<!-- ── 스크립트: 앱 전체 로직 ── -->
+		<script src="./app.js" defer></script>
+	</body>
+</html>

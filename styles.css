@@ -78,6 +78,20 @@ body {
   padding: 4px 8px;
 }
 
+.brand .reset-pill {
+  appearance: none;
+  -webkit-appearance: none;
+  font-family: inherit;
+  border: 1px solid rgba(239, 68, 68, 0.62);
+  color: #fecaca;
+  background: rgba(239, 68, 68, 0.2);
+  cursor: pointer;
+}
+
+.brand .reset-pill:focus-visible {
+  outline: none;
+}
+
 .asset-summary {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

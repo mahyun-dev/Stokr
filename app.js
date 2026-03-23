@@ -19,6 +19,7 @@ const state = {
   chart: null,           // lightweight-charts Chart 인스턴스
   series: null,          // 현재 활성 시리즈 인스턴스
   seriesType: null,      // 마지막으로 생성된 시리즈 타입 (불필요한 재생성 방지)
+  chartFitted: false,    // fitContent() 최초 1회만 호출하기 위한 플래그
   timers: []             // clearInterval/clearTimeout 용 타이머 ID 목록
 };
 
@@ -77,6 +78,7 @@ async function setupManifestLink() {
 /** 자주 쓰는 DOM 요소를 el 객체에 캐싱해 매번 querySelector 호출을 줄인다. */
 function bindElements() {
   el.appName = document.querySelector("#appName");
+  el.resetButton = document.querySelector("#resetButton");
   el.totalAsset = document.querySelector("#totalAsset");
   el.totalYield = document.querySelector("#totalYield");
   el.totalCash = document.querySelector("#totalCash");
@@ -99,6 +101,10 @@ function bindElements() {
 
 /** 탭 전환, 차트 타입, 매수/매도, 빠른 주문, 화면 리사이즈 이벤트를 등록한다. */
 function bindUiEvents() {
+  if (el.resetButton) {
+    el.resetButton.addEventListener("click", resetGameData);
+  }
+
   el.tabButtons.forEach((btn) => {
     btn.addEventListener("click", () => switchTab(btn.dataset.tab));
   });
@@ -374,14 +380,16 @@ function renderHeader() {
     return sum + stock.price * quantity;
   }, 0);
 
-  const invested = state.stocks.reduce((sum, stock) => {
+  // 평균 매수가 기준 총 매입 원가
+  const totalCost = state.stocks.reduce((sum, stock) => {
     const quantity = state.holdings[stock.symbol] ?? 0;
-    return sum + stock.prevClose * quantity;
+    const avgCost = state.avgCosts[stock.symbol] ?? stock.price;
+    return sum + avgCost * quantity;
   }, 0);
 
   const total = state.cash + portfolioValue;
-  const basis = Math.max(1, state.cash + invested);
-  const yieldRate = ((total - basis) / basis) * 100;
+  // 보유 종목이 없으면 수익률 0%, 있으면 매입원가 대비 평가손익률
+  const yieldRate = totalCost > 0 ? ((portfolioValue - totalCost) / totalCost) * 100 : 0;
 
   el.totalAsset.textContent = `${numberFmt.format(total)}원`;
   el.totalYield.textContent = `${yieldRate >= 0 ? "+" : ""}${percentFmt.format(yieldRate)}%`;
@@ -483,6 +491,7 @@ function openChartForSymbol(symbol) {
   }
 
   state.selectedSymbol = symbol;
+  state.chartFitted = false;
   persist();
   renderSelected();
   drawChart();
@@ -621,6 +630,7 @@ function drawChart() {
     }
     state.series = null;
     state.seriesType = null;
+    state.chartFitted = false;
   }
 
   if (state.chartType === "line") {
@@ -664,8 +674,9 @@ function drawChart() {
     safeSetSeriesData(state.series, candles);
   }
 
-  if (isChartPanelActive()) {
+  if (isChartPanelActive() && !state.chartFitted) {
     state.chart.timeScale().fitContent();
+    state.chartFitted = true;
   }
 }
 
@@ -684,6 +695,7 @@ function safeSetSeriesData(series, data) {
     // Reset series on malformed/stale state and recover on next draw.
     state.series = null;
     state.seriesType = null;
+    state.chartFitted = false;
   }
 }
 
@@ -932,6 +944,30 @@ function toast(text) {
   }, 2600);
 }
 
+/** 헤더의 초기화 버튼 클릭 시 저장 데이터를 지우고 기본 상태로 되돌린다. */
+function resetGameData() {
+  if (!state.config) {
+    return;
+  }
+
+  const confirmed = window.confirm("게임 데이터를 초기화할까요? 보유 종목과 수익 기록이 모두 사라집니다.");
+  if (!confirmed) {
+    return;
+  }
+
+  localStorage.removeItem(state.config.app.storageKey);
+  hydrateState(state.config);
+  persist();
+
+  if (el.qtyInput) {
+    el.qtyInput.value = "";
+  }
+
+  switchTab("market");
+  renderAll();
+  toast("게임 데이터가 초기화되었습니다.");
+}
+
 /** state.selectedSymbol에 해당하는 종목 객체를 반환한다. 없으면 undefined. */
 function getSelectedStock() {
   return state.stocks.find((stock) => stock.symbol === state.selectedSymbol);
@@ -1033,7 +1069,38 @@ function lockDefaultBrowserActions() {
  */
 function registerPwa() {
   if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("./sw.js").catch(() => {});
+    navigator.serviceWorker.register("./sw.js").then((reg) => {
+      // 새 SW가 대기 중이면 즉시 전환 요청
+      const activate = (worker) => {
+        worker.postMessage({ type: "SKIP_WAITING" });
+      };
+
+      if (reg.waiting) {
+        activate(reg.waiting);
+      }
+
+      reg.addEventListener("updatefound", () => {
+        const newWorker = reg.installing;
+        if (!newWorker) {
+          return;
+        }
+        newWorker.addEventListener("statechange", () => {
+          if (newWorker.state === "installed" && navigator.serviceWorker.controller) {
+            // 새 버전 설치 완료 → 즉시 활성화 후 페이지 새로고침
+            activate(newWorker);
+          }
+        });
+      });
+    }).catch(() => {});
+
+    // SW가 controllerchange(새 SW 활성화)되면 페이지를 자동 새로고침
+    let refreshing = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (!refreshing) {
+        refreshing = true;
+        window.location.reload();
+      }
+    });
   }
 
   el.installHint.textContent = "홈 화면에 추가하면 앱처럼 빠르게 실행됩니다.";

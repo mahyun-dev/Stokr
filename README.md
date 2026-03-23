@@ -3,7 +3,7 @@
 > 설치 없이 즐기는 실감나는 모바일 주식 거래 시뮬레이터
 
 <p align="center">
-  <a href="https://mahyun-dev.github.io/test/" target="_blank">
+  <a href="https://mahyun-dev.github.io/lstock/" target="_blank">
     <img src="https://img.shields.io/badge/▶%20지금%20바로%20실행하기-LStock-f59e0b?style=for-the-badge&logo=github" alt="LStock 실행하기" />
   </a>
 </p>
@@ -12,7 +12,7 @@
 
 ## 🚀 바로 실행
 
-**👉 [여기를 클릭해서 LStock 실행하기](https://mahyun-dev.github.io/test/)**
+**👉 [여기를 클릭해서 LStock 실행하기](https://mahyun-dev.github.io/lstock/)**
 
 스마트폰 브라우저에서 열면 홈 화면에 추가해 앱처럼 사용할 수 있습니다 (PWA 지원).
 
